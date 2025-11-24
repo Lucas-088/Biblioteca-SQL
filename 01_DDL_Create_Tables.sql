@@ -1,0 +1,48 @@
+-- DDL: CRIAÇÃO DAS 5 TABELAS DO MODELO LÓGICO
+
+CREATE DATABASE IF NOT EXISTS Livraria_Projeto;
+USE Livraria_Projeto;
+
+-- Tabela MÃE: AUTOR
+CREATE TABLE AUTOR (
+    ID_Autor INT PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(100) NOT NULL,
+    Nacionalidade VARCHAR(50)
+);
+
+-- Tabela MÃE: LEITOR
+CREATE TABLE LEITOR (
+    CPF CHAR(11) PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    Telefone VARCHAR(15)
+);
+
+-- Tabela MÃE: LIVRO
+CREATE TABLE LIVRO (
+    ISBN CHAR(13) PRIMARY KEY,
+    Titulo VARCHAR(200) NOT NULL,
+    Editora VARCHAR(100),
+    Ano_Publicacao INT,
+    Preco DECIMAL(10, 2)
+);
+
+-- Tabela FILHA: EMPRÉSTIMO (Com FKs de LEITOR e LIVRO)
+CREATE TABLE EMPRESTIMO (
+    ID_Emprestimo INT PRIMARY KEY AUTO_INCREMENT,
+    Data_Emprestimo DATE NOT NULL,
+    Data_Devolucao_Prevista DATE NOT NULL,
+    Data_Devolucao_Real DATE,
+    CPF_Leitor CHAR(11) NOT NULL,
+    ISBN_Livro CHAR(13) NOT NULL,
+    FOREIGN KEY (CPF_Leitor) REFERENCES LEITOR(CPF),
+    FOREIGN KEY (ISBN_Livro) REFERENCES LIVRO(ISBN)
+);
+
+-- Tabela Associativa: LIVRO_AUTOR (Resolve N:M, PK Composta)
+CREATE TABLE LIVRO_AUTOR (
+    ISBN CHAR(13) NOT NULL,
+    ID_Autor INT NOT NULL,
+    PRIMARY KEY (ISBN, ID_Autor),
+    FOREIGN KEY (ISBN) REFERENCES LIVRO(ISBN),
+    FOREIGN KEY (ID_Autor) REFERENCES AUTOR(ID_Autor)
+);
